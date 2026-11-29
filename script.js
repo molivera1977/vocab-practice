@@ -257,6 +257,7 @@ function sectionBank(section) {
         ${story.cover ? `<img class="vp-cover-img" src="${story.cover}?v=1" alt="Cover of ${escapeHtml(story.title)}">` : ''}
         <h3 class="vp-story-title">${story.cover ? '' : '📖 '}${escapeHtml(story.title)}</h3>
       </div>
+      ${story.locked && !SHARE_MODE ? `<p class="vp-story-lock">🔒 Locked for now. It opens after we finish ${escapeHtml(story.opensAfter)}.</p>` : ''}
       ${story.lists.map(list => `
         <div class="vp-list">
           <div class="vp-list-title">List ${list.n}</div>
@@ -461,6 +462,13 @@ function allSectionsCompletedOnce(name) {
    once; then each one opens for its 2nd (last) try. Only the class's story: released stories stay free practice
    (Marcos 10/27). The Teacher PIN lets one student past; the share link and Teacher Access have no gate.
    (Before: "the activities are spread over several days, so a second try never waits on the other activities.") */
+/* 🔒 LOCKED FOR NOW (Marcos 11/29: "keep animal adaptations vocab locked until we are done with the new story").
+   stories.js marks the story locked (vocab-site-data.js: lockedWhile). It stays on the menu, every activity 🔒; a tap
+   starts nothing, and the PIN box says it opens after the class's story; the Teacher PIN starts that one try. The
+   share link has no gate, as with every lock here. */
+function storyLocked(act) {
+  return !!(act && act.story.locked) && !SHARE_MODE && !reviewMode;
+}
 function storyActivities(story) {
   return Object.values(ACTIVITIES).filter(a => a.story === story);
 }
@@ -485,7 +493,8 @@ function applyLocks(name) {
     const done = attempts[act.key];
     const sub  = btn.querySelector('.form-btn-sub');
     const wait = done === 1 ? secondTryWait(name, act.key) : [];
-    if (act.story.released) { btn.classList.remove('locked'); sub.textContent = done ? '✅ Done · practice it again any time' : act.sub; }
+    if (storyLocked(act))   { btn.classList.add('locked');    sub.textContent = '🔒 Locked for now'; }
+    else if (act.story.released) { btn.classList.remove('locked'); sub.textContent = done ? '✅ Done · practice it again any time' : act.sub; }
     else if (done === 0) { btn.classList.remove('locked'); sub.textContent = act.sub; }
     else if (wait.length) { btn.classList.add('locked');   sub.textContent = `✅ Done once · 🔒 ${doFirst(wait)}`; }
     else if (done === 1) { btn.classList.remove('locked'); sub.textContent = '✅ Done once · 1 more try'; }
@@ -920,6 +929,16 @@ const app = {
     const done     = attempts[section];
     const name1    = getFirstName(this.studentName);
     const act      = ACTIVITIES[section];
+
+    if (storyLocked(act)) {
+      this.showPinModal(
+        '🔒 Locked for now',
+        `${name1}, ${act.story.title} is locked for now. It opens after we finish ${act.story.opensAfter}. ` +
+        `Mr. O: type the Teacher PIN to open it now.`,
+        () => this.startSession(section)
+      );
+      return;
+    }
 
     // one time through first: a 2nd try waits until every activity of the story is done once (see secondTryWait)
     // The Teacher PIN starts this ONE try early (unlockedSections is not used: that would also skip the 2-try lock later)

@@ -793,6 +793,8 @@ body.comp-active .container { max-width: 1160px; }
 /* Each story's cover page sits next to its title (Marcos 10/14) */
 .vp-story-head { display:flex; align-items:center; gap:16px; margin:4px 0 12px; }
 .vp-story-head .vp-story-title { margin:0; font-size:1.6rem; }
+/* 🔒 Locked for now (Marcos 11/29): under a locked story's title */
+.vp-story-lock { margin:0 0 12px; font-weight:700; color:#566573; font-size:1.05rem; }
 .vp-cover-img { width:96px; height:auto; border-radius:8px; box-shadow:0 3px 10px rgba(0,0,0,0.18); flex-shrink:0; }
 @media (max-width:600px) { .vp-cover-img { width:72px; } .vp-story-head .vp-story-title { font-size:1.3rem; } }
 
