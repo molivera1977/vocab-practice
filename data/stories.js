@@ -3,10 +3,909 @@
    Do not edit by hand: change the content file, then run the tool again. */
 window.STORIES = [
  {
+  "id": "ag",
+  "num": 5,
+  "title": "The Ant and the Grasshopper",
+  "cover": "assets/covers/ag.webp",
+  "lists": [
+   {
+    "n": 1,
+    "words": [
+     {
+      "word": "familiar",
+      "beats": "fa-mil-iar",
+      "pos": "adjective",
+      "definition": "Known to you because you have seen it or heard it before.",
+      "sentence": "When I heard a familiar voice in the hallway, I knew right away it was my cousin."
+     },
+     {
+      "word": "lounge",
+      "beats": "lounge",
+      "pos": "verb",
+      "definition": "To sit or lie down in a lazy, relaxed way.",
+      "sentence": "On Saturday mornings, my dad likes to lounge on the couch in his pajamas and watch cartoons."
+     },
+     {
+      "word": "halt",
+      "beats": "halt",
+      "pos": "verb",
+      "definition": "To stop moving.",
+      "sentence": "The crossing guard held up her stop sign to make the cars halt so we could cross the street."
+     },
+     {
+      "word": "commotion",
+      "beats": "com-mo-tion",
+      "pos": "noun",
+      "definition": "A lot of noise and busy, excited movement.",
+      "sentence": "There was a big commotion in the cafeteria when a mouse ran across the floor and everyone screamed."
+     },
+     {
+      "word": "annoyed",
+      "beats": "an-noyed",
+      "pos": "adjective",
+      "definition": "A little angry because someone or something keeps bothering you.",
+      "sentence": "My sister was annoyed when I kept kicking the back of her seat on the long car ride."
+     },
+     {
+      "word": "notice",
+      "beats": "no-tice",
+      "pos": "verb",
+      "definition": "To see something or become aware of it.",
+      "sentence": "I did not notice the hole in my sock until I took off my shoes."
+     },
+     {
+      "word": "stand at attention",
+      "beats": "stand at at-ten-tion",
+      "pos": "verb",
+      "definition": "To stand up very straight and still, ready to listen and follow orders.",
+      "sentence": "At the start of the parade, the scouts stand at attention, tall and still, while the flag goes by."
+     },
+     {
+      "word": "sigh",
+      "beats": "sigh",
+      "pos": "verb",
+      "definition": "To let out a long, deep breath that shows you are tired, sad, or upset.",
+      "sentence": "When Mom saw muddy footprints all over her clean floor, she began to sigh and shake her head."
+     },
+     {
+      "word": "tense",
+      "beats": "tense",
+      "pos": "adjective",
+      "definition": "Nervous or worried and not able to relax.",
+      "sentence": "Before my piano recital, I felt so tense that my hands would not stop shaking."
+     },
+     {
+      "word": "specialty",
+      "beats": "spe-cial-ty",
+      "pos": "noun",
+      "definition": "Something a person does very well or is known for doing.",
+      "sentence": "Grandma makes many good foods, but her specialty is the apple pie that everyone asks for."
+     },
+     {
+      "word": "toil",
+      "beats": "toil",
+      "pos": "noun",
+      "definition": "Hard work that takes a long time.",
+      "sentence": "After hours of toil in the hot sun, the farmers finally finished picking all the corn."
+     },
+     {
+      "word": "frustrated",
+      "beats": "frus-trat-ed",
+      "pos": "adjective",
+      "definition": "Upset because you cannot do something or make something work.",
+      "sentence": "Jamal felt frustrated when his kite kept crashing to the ground no matter how hard he tried."
+     }
+    ],
+    "whichOne": [
+     {
+      "choices": [
+       "a teacher you have had for two years",
+       "a city you have never visited"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "racing up a hill on a bike",
+       "stretching out in a hammock on a warm day"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "a dog freezing in place when its owner says stop",
+       "a dog chasing a ball across the yard"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "a quiet walk in the woods",
+       "shouting and running when a bee flies into the classroom"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "feeling bugged when your brother keeps tapping the table",
+       "feeling proud when you win a race"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "spotting a lost dollar on the sidewalk",
+       "looking the other way and missing everything"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "leaning on the wall with your hands in your pockets",
+       "standing tall and still with your arms at your sides"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "blowing out a long, slow breath when you feel tired",
+       "shouting hooray at a party"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "a relaxed cat taking a nap",
+       "a nervous kid waiting to give a speech"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "the dish a chef cooks better than anything else",
+       "a food the chef has never made"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "resting on a bench at the park",
+       "carrying heavy boxes up the stairs all afternoon"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "smiling because your drawing came out just right",
+       "upset because your tower of blocks keeps falling down"
+      ],
+      "answer": 1
+     }
+    ],
+    "usedRight": [
+     {
+      "sentence": "The familiar face belonged to a stranger I had never seen before in my life.",
+      "answer": "No"
+     },
+     {
+      "sentence": "After the long soccer game, the players like to lounge in the shade and drink water.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "The runners halt at the white line and wait for the next race.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "The sleeping kittens made a commotion by lying perfectly still and quiet.",
+      "answer": "No"
+     },
+     {
+      "sentence": "Grandpa was annoyed when the squirrels kept stealing seeds from his bird feeder.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "My eyes were shut tight, so I could notice every color of the sunset.",
+      "answer": "No"
+     },
+     {
+      "sentence": "When the coach blows the whistle, the swim team must stand at attention beside the pool.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "The happy baby began to sigh by giggling and clapping her hands.",
+      "answer": "No"
+     },
+     {
+      "sentence": "The cat felt tense as it lay stretched out, fast asleep on a soft pillow.",
+      "answer": "No"
+     },
+     {
+      "sentence": "Fixing bikes is my uncle’s specialty, so everyone on our street brings him their flat tires.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "The toil of eating one small cookie made me very tired.",
+      "answer": "No"
+     },
+     {
+      "sentence": "Nina felt frustrated when the zipper on her jacket kept getting stuck.",
+      "answer": "Yes"
+     }
+    ],
+    "endings": [
+     {
+      "stem": "The song on the radio sounded familiar, so I",
+      "choices": [
+       "started to sing along.",
+       "had no idea what it was."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "The lion will lounge under a shady tree all afternoon, so it",
+      "choices": [
+       "runs laps around the field.",
+       "rests there and naps."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "The bus had to halt at the train tracks, so it",
+      "choices": [
+       "stopped and waited.",
+       "zoomed across the tracks."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "When the puppy ran into the classroom, it caused a commotion, so",
+      "choices": [
+       "nobody looked up from their books.",
+       "kids laughed, shouted, and jumped out of their seats."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "Dad was annoyed because",
+      "choices": [
+       "the dog kept barking at the mail carrier all morning.",
+       "he got a nice surprise."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "Jada did notice the wet paint sign, so she",
+      "choices": [
+       "leaned right on the wall.",
+       "kept her hands off the wall."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "The guards stand at attention in front of the castle, so they",
+      "choices": [
+       "stand tall and do not move.",
+       "sit down and chat with friends."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "I saw the huge pile of homework and started to sigh, since I felt",
+      "choices": [
+       "tired already.",
+       "full of energy."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "Before the big game, my stomach was tense and tight, since I was",
+      "choices": [
+       "ready for a nap.",
+       "worried about losing."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "Making paper airplanes is Omar’s specialty, so his planes",
+      "choices": [
+       "never leave the ground.",
+       "fly farther than anyone else’s."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "After months of toil, the workers",
+      "choices": [
+       "finally finished building the bridge.",
+       "had not done anything at all."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "Lena felt frustrated because",
+      "choices": [
+       "she got a perfect score.",
+       "her pencil kept breaking every time she sharpened it."
+      ],
+      "answer": 1
+     }
+    ],
+    "cloze": [
+     {
+      "sentence": "My grandma’s kitchen always has the same __________ smell of warm bread and cinnamon.",
+      "choices": [
+       "familiar",
+       "tense",
+       "frustrated"
+      ],
+      "answer": 0,
+      "word": "familiar"
+     },
+     {
+      "sentence": "On the first warm day of spring, the seals __________ on the rocks and soak up the sun.",
+      "choices": [
+       "halt",
+       "lounge",
+       "sigh"
+      ],
+      "answer": 1,
+      "word": "lounge"
+     },
+     {
+      "sentence": "The police officer raised her hand to make the line of traffic __________.",
+      "choices": [
+       "notice",
+       "lounge",
+       "halt"
+      ],
+      "answer": 2,
+      "word": "halt"
+     },
+     {
+      "sentence": "The goats got out of their pen at the fair and caused a loud __________.",
+      "choices": [
+       "specialty",
+       "toil",
+       "commotion"
+      ],
+      "answer": 2,
+      "word": "commotion"
+     },
+     {
+      "sentence": "Jayden was __________ because his little brother kept changing the TV channel.",
+      "choices": [
+       "annoyed",
+       "familiar",
+       "tense"
+      ],
+      "answer": 0,
+      "word": "annoyed"
+     },
+     {
+      "sentence": "The magician moved so fast that nobody could __________ the coin in his other hand.",
+      "choices": [
+       "sigh",
+       "notice",
+       "halt"
+      ],
+      "answer": 1,
+      "word": "notice"
+     },
+     {
+      "sentence": "When the captain walked by, the soldiers had to __________ without moving a muscle.",
+      "choices": [
+       "stand at attention",
+       "lounge",
+       "notice"
+      ],
+      "answer": 0,
+      "word": "stand at attention"
+     },
+     {
+      "sentence": "When the movie ended with a sad goodbye, everyone in the theater began to __________.",
+      "choices": [
+       "halt",
+       "notice",
+       "sigh"
+      ],
+      "answer": 2,
+      "word": "sigh"
+     },
+     {
+      "sentence": "My shoulders get stiff and __________ when I worry about going to the dentist.",
+      "choices": [
+       "annoyed",
+       "tense",
+       "familiar"
+      ],
+      "answer": 1,
+      "word": "tense"
+     },
+     {
+      "sentence": "Our school nurse can fix many things, but her __________ is making scraped knees feel better.",
+      "choices": [
+       "toil",
+       "specialty",
+       "commotion"
+      ],
+      "answer": 1,
+      "word": "specialty"
+     },
+     {
+      "sentence": "Planting a garden on the rocky hill took days of hard __________.",
+      "choices": [
+       "toil",
+       "commotion",
+       "specialty"
+      ],
+      "answer": 0,
+      "word": "toil"
+     },
+     {
+      "sentence": "Owen felt __________ when the video game froze right before he reached the last level.",
+      "choices": [
+       "familiar",
+       "tense",
+       "frustrated"
+      ],
+      "answer": 2,
+      "word": "frustrated"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "words": [
+     {
+      "word": "carefree",
+      "beats": "care-free",
+      "pos": "adjective",
+      "definition": "Happy and relaxed, with nothing to worry about.",
+      "sentence": "On the first day of summer vacation, I felt carefree, with no homework and nothing to worry about."
+     },
+     {
+      "word": "attitude",
+      "beats": "at-ti-tude",
+      "pos": "noun",
+      "definition": "The way you think and feel about something, which shows in how you act.",
+      "sentence": "Even though our team was losing, Coach told us to keep a good attitude and keep trying."
+     },
+     {
+      "word": "regret",
+      "beats": "re-gret",
+      "pos": "verb",
+      "definition": "To feel sorry or sad about something you did or did not do.",
+      "sentence": "I regret staying up so late last night, because now I am too sleepy to pay attention."
+     },
+     {
+      "word": "energetic",
+      "beats": "en-er-get-ic",
+      "pos": "adjective",
+      "definition": "Full of energy and ready to move and be active.",
+      "sentence": "The energetic puppy ran around the yard for an hour without stopping to rest."
+     },
+     {
+      "word": "wonder",
+      "beats": "won-der",
+      "pos": "verb",
+      "definition": "To think about something because you want to know more about it.",
+      "sentence": "I wonder what we are having for lunch, because something smells good in the cafeteria."
+     },
+     {
+      "word": "suffer",
+      "beats": "suf-fer",
+      "pos": "verb",
+      "definition": "To feel pain, sickness, or great trouble.",
+      "sentence": "It is hard to watch my dog suffer when she has a thorn stuck in her paw."
+     },
+     {
+      "word": "selfish",
+      "beats": "self-ish",
+      "pos": "adjective",
+      "definition": "Caring only about yourself and not about other people.",
+      "sentence": "It was selfish of Leo to eat all the cookies without saving any for his brothers."
+     },
+     {
+      "word": "prepare",
+      "beats": "pre-pare",
+      "pos": "verb",
+      "definition": "To get ready for something before it happens.",
+      "sentence": "We packed snacks, water, and a map to prepare for our long hike up the mountain."
+     },
+     {
+      "word": "situation",
+      "beats": "sit-u-a-tion",
+      "pos": "noun",
+      "definition": "Everything that is happening to you at a certain time and place.",
+      "sentence": "Our bus broke down on the way to the zoo, so the teachers had to find a way to fix the situation."
+     },
+     {
+      "word": "deed",
+      "beats": "deed",
+      "pos": "noun",
+      "definition": "Something a person does, especially something good or kind.",
+      "sentence": "Helping the new student find her classroom was a kind deed."
+     },
+     {
+      "word": "cranky",
+      "beats": "crank-y",
+      "pos": "adjective",
+      "definition": "In a bad mood and easily upset, often because you are tired or hungry.",
+      "sentence": "My baby brother gets cranky and cries when he misses his afternoon nap."
+     },
+     {
+      "word": "advice",
+      "beats": "ad-vice",
+      "pos": "noun",
+      "definition": "An idea someone gives you about what you should do.",
+      "sentence": "My older sister gave me good advice: study a little bit every night before the spelling test."
+     }
+    ],
+    "whichOne": [
+     {
+      "choices": [
+       "a dog rolling happily in the grass with no worries",
+       "a worried kid who lost his homework"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "a muddy pair of boots",
+       "staying positive and telling yourself you can do it"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "wishing you had studied for the quiz",
+       "being happy you finished your chores"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "a sleepy bear in winter",
+       "a squirrel racing up and down a tree"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "asking yourself how airplanes stay up in the sky",
+       "already knowing everything about airplanes"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "eating a tasty slice of pizza",
+       "feeling the pain of a bad sunburn"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "eating every snack in the bag without sharing",
+       "giving your friend half of your apple"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "showing up to the game without your shoes",
+       "filling your water bottle before the game"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "a box of crayons",
+       "the power going out in the middle of dinner"
+      ],
+      "answer": 1
+     },
+     {
+      "choices": [
+       "holding the door open for someone carrying bags",
+       "a rock on the sidewalk"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "a grumpy bus driver stuck in traffic all morning",
+       "a cheerful clown at a party"
+      ],
+      "answer": 0
+     },
+     {
+      "choices": [
+       "a broken pencil",
+       "a tip from your coach about how to kick the ball"
+      ],
+      "answer": 1
+     }
+    ],
+    "usedRight": [
+     {
+      "sentence": "The carefree kids splashed in the pool, laughing and not worrying about anything.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "I wore my new attitude on my feet to keep them warm.",
+      "answer": "No"
+     },
+     {
+      "sentence": "I regret helping my friend, because it made us both so happy.",
+      "answer": "No"
+     },
+     {
+      "sentence": "The energetic dancers jumped and spun across the stage for the whole show.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "I wonder what two plus two is, because I already know the answer is four.",
+      "answer": "No"
+     },
+     {
+      "sentence": "Without shade or water, the plants in the desert garden began to suffer in the heat.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "It was selfish of the twins to hide the last two slices of pizza from everyone.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "We prepare for the fire drill by forgetting where the exits are.",
+      "answer": "No"
+     },
+     {
+      "sentence": "Being stuck in the elevator was a scary situation, but help came fast.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "Breaking my sister’s toy on purpose was a helpful deed.",
+      "answer": "No"
+     },
+     {
+      "sentence": "The cranky toddler cried and threw his cup because he was so tired.",
+      "answer": "Yes"
+     },
+     {
+      "sentence": "My coach’s advice was a loud sneeze in the middle of practice.",
+      "answer": "No"
+     }
+    ],
+    "endings": [
+     {
+      "stem": "On a sunny Saturday with no plans, I felt carefree, so I",
+      "choices": [
+       "played outside all day.",
+       "worried about everything."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "Ella has a good attitude about losing, so she",
+      "choices": [
+       "yells and throws the ball.",
+       "shakes hands and says good game."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "Ty ate three hot dogs before the roller coaster, and he will regret it because",
+      "choices": [
+       "his stomach will hurt.",
+       "the ride is fun."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "The energetic team ran out onto the field, ready to",
+      "choices": [
+       "lie down and rest.",
+       "play hard the whole game."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "Zoe looked up at the moon and began to wonder",
+      "choices": [
+       "how far away it is.",
+       "nothing at all."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "If you forget your sunscreen at the beach, your skin will suffer and you will get",
+      "choices": [
+       "a happy smile.",
+       "a painful sunburn."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "The selfish player never passed the ball, so",
+      "choices": [
+       "everyone got a fair chance.",
+       "his teammates never got a turn to shoot."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "To prepare for the spelling test, Carlos",
+      "choices": [
+       "practiced his words every night.",
+       "lost his word list."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "The situation got worse when the rain started, because",
+      "choices": [
+       "our tent began to leak.",
+       "the sun came out."
+      ],
+      "answer": 0
+     },
+     {
+      "stem": "Raking leaves for the woman next door was a good deed because",
+      "choices": [
+       "it made her yard messy.",
+       "it helped her with a hard job."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "Mom gets cranky when she is hungry, so",
+      "choices": [
+       "she likes to skip meals.",
+       "we make sure she eats a snack."
+      ],
+      "answer": 1
+     },
+     {
+      "stem": "The lifeguard gave us advice to",
+      "choices": [
+       "swim only where we can see her.",
+       "run fast on the wet deck."
+      ],
+      "answer": 0
+     }
+    ],
+    "cloze": [
+     {
+      "sentence": "After the last test of the year, the students felt __________ and ran out to the playground.",
+      "choices": [
+       "cranky",
+       "carefree",
+       "selfish"
+      ],
+      "answer": 1,
+      "word": "carefree"
+     },
+     {
+      "sentence": "Our teacher says that a can-do __________ helps us learn hard things.",
+      "choices": [
+       "attitude",
+       "deed",
+       "advice"
+      ],
+      "answer": 0,
+      "word": "attitude"
+     },
+     {
+      "sentence": "Tim will __________ leaving his bike out in the rain when it gets rusty.",
+      "choices": [
+       "wonder",
+       "prepare",
+       "regret"
+      ],
+      "answer": 2,
+      "word": "regret"
+     },
+     {
+      "sentence": "After a good breakfast, I feel __________ and ready to run around at recess.",
+      "choices": [
+       "energetic",
+       "selfish",
+       "cranky"
+      ],
+      "answer": 0,
+      "word": "energetic"
+     },
+     {
+      "sentence": "When I see a spider web, I __________ how such a tiny spider can build it.",
+      "choices": [
+       "suffer",
+       "prepare",
+       "wonder"
+      ],
+      "answer": 2,
+      "word": "wonder"
+     },
+     {
+      "sentence": "The farmer gave the cows plenty of water so they would not __________ on the hot summer day.",
+      "choices": [
+       "regret",
+       "suffer",
+       "wonder"
+      ],
+      "answer": 1,
+      "word": "suffer"
+     },
+     {
+      "sentence": "Ray was being __________ when he ate the whole bag of popcorn and gave his sister none.",
+      "choices": [
+       "energetic",
+       "carefree",
+       "selfish"
+      ],
+      "answer": 2,
+      "word": "selfish"
+     },
+     {
+      "sentence": "Before a long trip, Mom likes to __________ by checking the tires and filling the gas tank.",
+      "choices": [
+       "prepare",
+       "suffer",
+       "regret"
+      ],
+      "answer": 0,
+      "word": "prepare"
+     },
+     {
+      "sentence": "We had one minute left and were behind by two points. It was a tough __________ for our team.",
+      "choices": [
+       "advice",
+       "situation",
+       "deed"
+      ],
+      "answer": 1,
+      "word": "situation"
+     },
+     {
+      "sentence": "Returning the lost wallet to its owner was an honest __________.",
+      "choices": [
+       "situation",
+       "advice",
+       "deed"
+      ],
+      "answer": 2,
+      "word": "deed"
+     },
+     {
+      "sentence": "After the long, hot car ride, everyone was tired and __________, so we stopped for ice cream.",
+      "choices": [
+       "energetic",
+       "cranky",
+       "carefree"
+      ],
+      "answer": 1,
+      "word": "cranky"
+     },
+     {
+      "sentence": "Whenever I have a problem, I ask my big brother for __________ because he always knows what to do.",
+      "choices": [
+       "advice",
+       "deed",
+       "situation"
+      ],
+      "answer": 0,
+      "word": "advice"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "aa",
   "num": 4,
   "title": "Animal Adaptations",
   "cover": "assets/covers/aa.webp",
+  "released": true,
   "lists": [
    {
     "n": 1,
