@@ -140,19 +140,92 @@
     var each = function (selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); };
     each('[onclick*="promptTeacherReview"]', function (el) { el.style.display = 'none'; });
 
-    /* The directions are written for students. One note on top says what is different here. */
+    /* The directions are written for students. One note on top says what is different here.
+       v10 (Marcos 12/9: "shouldnt the guest sections for the guest version of every site have this read aloud as well?"):
+       like every direction, the note has its own 🔊 on the left and each word lights as it is said, in the site's own
+       voice: Ava where the site speaks Ava (its one recording, guest-note.webm, sits next to the page; kokoro/ is the
+       site's own), the device's English voice where the site uses that. Tap again to stop. It also reads itself once
+       per visit, the first time How It Works opens (below). */
     var directions = document.getElementById('directions-screen');
     if (directions) {
+      var NOTE = 'For guests: the directions below are what students see. In this guest view there is no sign-in, ' +
+        'every part is open, and you can take anything as many times as you like. Written answers are optional and ' +
+        'are not sent. The results page at the end shows the correct answers.';
+      var NOTE_AVA = ['../guest-note', 18.62, [0, 0.0, 4, 0.126, 12, 1.021, 16, 1.149, 27, 1.774, 33, 2.313, 37, 2.612,
+        42, 2.81, 51, 3.35, 56, 4.152, 59, 4.38, 64, 4.607, 70, 4.934, 75, 5.147, 81, 5.332, 84, 5.502, 87, 5.814, 96, 6.837,
+        102, 7.135, 107, 7.476, 110, 7.633, 116, 8.343, 120, 8.556, 124, 8.641, 128, 8.797, 133, 9.224, 142, 9.863,
+        145, 10.09, 150, 10.459, 156, 10.871, 159, 10.999, 163, 11.113, 169, 11.993, 177, 12.363, 185, 12.803, 189, 13.073,
+        198, 13.67, 202, 13.868, 206, 14.025, 210, 14.309, 216, 15.218, 220, 15.417, 228, 15.9, 233, 16.312, 236, 16.439,
+        240, 16.539, 244, 16.965, 250, 17.349, 254, 17.491, 262, 17.874]];
       var note = document.createElement('div');
       note.className = 'share-note';
-      note.style.cssText = 'background:#fff3cd;border:2px solid #ffc107;border-radius:12px;padding:12px 16px;' +
+      note.style.cssText = 'display:flex;align-items:flex-start;gap:10px;text-align:left;' +
+        'background:#fff3cd;border:2px solid #ffc107;border-radius:12px;padding:12px 16px;' +
         'margin-bottom:16px;color:#856404;font-size:0.95rem;line-height:1.6;';
-      note.innerHTML = '<strong>For guests:</strong> the directions below are what students see. ' +
-        'In this guest view there is no sign-in, every part is open, and you can take anything as many ' +
-        'times as you like. Written answers are optional and are not sent. The results page at the end ' +
-        'shows the correct answers.';
+      var starts = [], at = 0;
+      var words = NOTE.split(' ').map(function (w, i) {
+        starts.push(at); at += w.length + 1;
+        var t = w.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        return '<span class="share-note-w">' + (i < 2 ? '<strong>' + t + '</strong>' : t) + '</span>';
+      });
+      note.innerHTML = '<button type="button" class="share-note-speak" aria-label="Read this aloud" title="Read this aloud" ' +
+        'style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:0;' +
+        'min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid #ffc107;background:#fff;box-shadow:none;' +
+        'font:1.1rem/1 system-ui,sans-serif;cursor:pointer;">🔊</button>' +
+        '<div class="share-note-text">' + words.join(' ') + '</div>';
       var heading = directions.querySelector('h2');
       if (heading) heading.insertAdjacentElement('afterend', note); else directions.insertBefore(note, directions.firstChild);
+
+      var speakBtn = note.querySelector('.share-note-speak');
+      var spans = note.querySelectorAll('.share-note-w');
+      var reading = null;
+      var unlight = function () { Array.prototype.forEach.call(spans, function (s) { s.style.background = ''; }); };
+      var done = function (u) {
+        if (reading !== u) return;
+        reading = null; unlight(); speakBtn.textContent = '🔊';
+      };
+      speakBtn.onclick = function () {
+        var synth = window.speechSynthesis;
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return;
+        if (reading) { var was = reading; synth.cancel(); done(was); return; }   // a second tap stops it
+        synth.cancel();
+        // Ava, where the site speaks Ava: kokoro-voice.js plays a line it finds in KOKORO_LINES
+        if (window.KOKORO_LINES && !Object.prototype.hasOwnProperty.call(window.KOKORO_LINES, NOTE)) window.KOKORO_LINES[NOTE] = NOTE_AVA;
+        var u = new SpeechSynthesisUtterance(NOTE);
+        u.lang = 'en-US'; u.rate = 0.82;
+        var en = (synth.getVoices() || []).filter(function (v) { return /^en(-|_|$)/i.test(v.lang); });
+        var v = en.filter(function (x) { return x.default; })[0] || en.filter(function (x) { return /en[-_]US/i.test(x.lang); })[0] || en[0];
+        if (v) { try { u.voice = v; } catch (e) { /* a voice the browser won't take: en-US still asks for English */ } }
+        u.onboundary = function (e) {
+          if (e.name && e.name !== 'word') return;
+          var k = 0;
+          for (var i = 0; i < starts.length; i++) if (starts[i] <= e.charIndex) k = i;
+          unlight(); spans[k].style.background = '#ffd54f';
+        };
+        u.onend = function () { done(u); };
+        u.onerror = function () { done(u); };
+        reading = u; speakBtn.textContent = '⏹';
+        synth.speak(u);
+      };
+
+      /* It reads itself once, the first time How It Works opens in this visit (Marcos 12/9: "im referring to the 'just
+         for guest' section as an auto read, not the full directions" → "yes, add that"). Only the note: the students'
+         steps still wait for their 🔊. Coming back to How It Works, it waits for a tap. */
+      var heard = false;
+      var onScreen = function () { return directions.getClientRects().length > 0 && note.getClientRects().length > 0; };
+      var watch = null;
+      var firstOpen = function () {
+        if (heard || !onScreen()) return;
+        heard = true;
+        if (watch) watch.disconnect();
+        // a moment after the screen opens: the site's own show() has stopped the screen before's reading by then
+        setTimeout(function () { if (onScreen() && !reading) speakBtn.onclick(); }, 400);
+      };
+      if (window.MutationObserver) {
+        watch = new MutationObserver(firstOpen);
+        watch.observe(directions, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      }
+      firstOpen();
     }
 
     /* Student-only pieces on the "choose a part" screen: the attempt rules and the score history. */
