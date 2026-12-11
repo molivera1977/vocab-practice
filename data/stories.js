@@ -906,8 +906,6 @@ window.STORIES = [
   "title": "Animal Adaptations",
   "cover": "assets/covers/aa.webp",
   "released": true,
-  "locked": true,
-  "opensAfter": "The Ant and the Grasshopper",
   "lists": [
    {
     "n": 1,
