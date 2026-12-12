@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=1">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1">
-  <link rel="stylesheet" href="style.css?v=vp23-lock" />
+  <link rel="stylesheet" href="style.css?v=vp23-lock-howto1" />
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -29,7 +29,7 @@
           <img src="assets/wonders-logo.webp?v=1" alt="Wonders" />
         </div>
         <div class="welcome-hero-text">
-          <p>Hear each new word, say it, and show what it means. Choose your name, pick an activity, and get started!</p>
+          <p id="vp-blurb">Hear each new word, say it, and show what it means. Choose your name, pick an activity, and get started!</p>
           <button class="lgs-btn" data-guest-key="Every question, the right answer and why. Printable." data-guest-start onclick="app.showReadAloudIntro()">🚀 Let's Get Started!</button>
         </div>
       </div>
@@ -46,7 +46,7 @@
       <button type="button" class="action-btn" id="teach-start-btn" onclick="app.teachStart()">▶ Start</button>
     </div>
 
-    <!-- STUDENT LOGIN (hidden until after directions) -->
+    <!-- STUDENT LOGIN (hidden until after How It Works) -->
     <div id="student-login-panel" class="hidden">
 
       <!-- RESUME CARD -->
@@ -94,6 +94,7 @@
 
       <!-- STEP 2 — CHOOSE A SECTION -->
       <div id="section-select" class="hidden">
+        <button type="button" id="howto-again" class="howto-again" onclick="app.howtoOpen()">▶ Watch How It Works<span class="howto-again-sub"> (the video)</span></button>
         <div class="step-card">
           <span class="step-label">Step 2 — Choose an Activity</span>
           <div id="activity-menu"></div>
@@ -158,78 +159,14 @@
        DIRECTIONS SCREEN
   ══════════════════════════════════════════ -->
   <div id="directions-screen" class="hidden">
-    <h2 style="text-align:center;color:var(--primary);margin-top:0;margin-bottom:20px;">📋 How It Works</h2>
-
-    <div class="dir-section login-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">👤 Step 1 — Sign In</h3>
-      </div>
-      <p class="dir-text">Choose your name from the list, then enter your student number and tap Sign In. Guest students will also enter their first name.</p>
-    </div>
-
-    <div class="dir-section form-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">📚 Step 2 — Pick an Activity</h3>
-      </div>
-      <p class="dir-text">Find your story and your list. Your teacher will tell you which activity to do today: Learn the Words, Yes or No, or Pick the Ending.</p>
-    </div>
-
-    <div class="dir-section story-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">🎧 Hear It, Then Say It</h3>
-      </div>
-      <p class="dir-text">In Learn the Words, you get four new words at a time. Each word has a card. Listen to the word, what it means, and a sentence. Then say the word out loud. After four cards, you answer a question about each of those words.</p>
-    </div>
-
-    <div class="dir-section attempts-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">🔁 Step 3 — Tries</h3>
-      </div>
-      <p class="dir-text">You get two tries for each activity. After two tries an activity is locked — only your teacher can unlock it.</p>
-    </div>
-
-    <div class="dir-section read-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">📖 Reading Timer</h3>
-      </div>
-      <p class="dir-text">When each question appears, the answer choices are locked for 12 seconds. Use that time to read the question and choices carefully before making your selection.</p>
-      <span class="timer-chip chip-amber">⏱️ 12 second read lock</span>
-    </div>
-
-    <div class="dir-section soak-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">⏳ Thinking Timer</h3>
-      </div>
-      <p class="dir-text">After you confirm your answer, wait 6 seconds before moving on. Use that time to read what the word means — right or wrong!</p>
-      <span class="timer-chip chip-teal">⏳ 6 second pause</span>
-    </div>
-
-    <div class="dir-section timer-dir">
-      <div class="dir-row">
-        <button class="speak-btn" onclick="speakDir(this)">🔊</button>
-        <h3 style="margin:0;">⏱ Overall Timer</h3>
-      </div>
-      <p class="dir-text">A timer runs the whole time. It is not a countdown — there is no time limit. It only tracks how long you take so your teacher can see your progress.</p>
-      <span class="timer-chip chip-green">📊 No pressure — no time limit!</span>
-    </div>
-
-    <!-- 15s instruction lock bar -->
-    <div style="background:#f3e8ff;border:2px solid #9b59b6;border-radius:10px;padding:8px 16px;
-                margin-bottom:14px;display:flex;align-items:center;gap:12px;
-                font-size:0.93rem;font-weight:bold;color:#6c3483;">
-      <span>📜 Read all directions — button unlocks in</span>
-      <div style="flex:1;height:8px;background:#e8d5f5;border-radius:4px;overflow:hidden;">
-        <div id="instruct-fill" style="height:100%;background:#9b59b6;width:100%;border-radius:4px;transition:width 1s linear;"></div>
-      </div>
-      <span id="instruct-count" style="min-width:28px;text-align:right;font-size:1rem;">15</span><span>s</span>
-    </div>
-    <button id="ready-btn" class="ready-btn" onclick="app.showLogin()">⏳ Read the directions above first…</button>
+    <h2 style="text-align:center;color:var(--primary);margin-top:0;margin-bottom:14px;">📋 How It Works</h2>
+    <!-- Marcos 12/11: "Im thinking of getting rid of the directions page in exchange for a short video. The directions get
+         ignored" → "go with it". A short video made from this site's real screens, in Ava: one for students, one for
+         guests (howto/). script.js HOW IT WORKS picks it, plays it, and opens the button when it ends; after that this
+         page is skipped and ▶ Watch How It Works on the menu plays it again. -->
+    <video id="howto-video" class="howto-video" playsinline preload="auto" controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+    <p id="howto-wait" class="howto-wait">▶ Watch the video to the end. Then the button opens.</p>
+    <button id="ready-btn" class="ready-btn" onclick="app.showLogin()">⏳ Watch the video first…</button>
   </div>
 
   <!-- ══════════════════════════════════════════
@@ -439,6 +376,13 @@
   <button type="button" id="teach-back" onclick="app.backToTeacher()">← Teacher screen</button>
 </div>
 
+<!-- ▶ Watch How It Works, again (from the menu): the same video in a pop-up (script.js HOW IT WORKS) -->
+<div id="howto-modal" class="howto-modal hidden" role="dialog" aria-modal="true" aria-label="How It Works video">
+  <div class="howto-modal-box">
+    <video id="howto-replay" class="howto-video" playsinline preload="none" controls controlslist="nodownload" disablepictureinpicture></video>
+    <button type="button" id="howto-close" class="howto-close" onclick="app.howtoClose()">✕ Close the video<span class="howto-again-sub"> · back to the menu</span></button>
+  </div>
+</div>
 <script src="share.js?v=9-note1"></script>
 <script src="form-label.js?v=1"></script>
 <script src="kokoro/lines.js?v=b483197a"></script>
@@ -446,6 +390,6 @@
 <script src="next-waits.js?v=1" data-hold='#next-btn, #lc-next'></script>
 <script src="data/stories.js?v=vp25-aa-lock"></script>
 <script src="spot-sync.js?v=3"></script>
-<script src="script.js?v=vp23-lock-top1"></script>
+<script src="script.js?v=vp23-lock-top1-howto1-gend1"></script>
 </body>
 </html>

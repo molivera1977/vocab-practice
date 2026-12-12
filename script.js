@@ -18,7 +18,30 @@ const SHARE_MODE    = !!window.SHARE_MODE;   // set by share.js — a visitor's 
 // why is it starting there … im referring to the spot on the page"; 12/11 "Yes, all 38"). Chrome otherwise puts a
 // refreshed page back near where it was scrolled.
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-const INSTRUCT_SECS = 15;
+const INSTRUCT_SECS = 15;   // (the old written directions' lock; How It Works is a video now — below)
+/* ── HOW IT WORKS = A SHORT VIDEO (Marcos 12/11: "Im thinking of getting rid of the directions page in exchange for a
+   short video. The directions get ignored" → "i want different ones for my students and ones for guests" → "go with
+   it"). howto/students.* and howto/guests.* (WebM, then MP4 for a browser without WebM) are this site's real screens in
+   Ava. The first time on this device the video plays and "I'm Ready" opens when it ends (no skipping ahead); after that
+   the page is skipped and ▶ Watch How It Works on the menu plays it again in a pop-up. A guest link starts fresh every
+   visit (share.js), so a guest always sees the guest video first. */
+const HOWTO_SEEN_KEY = 'vocab_howto_seen_v1';
+const HOWTO_FILES = SHARE_MODE ? 'howto/guests' : 'howto/students';
+function howtoSeen() { try { return !!localStorage.getItem(HOWTO_SEEN_KEY); } catch (e) { return false; } }
+function howtoSources(video) {
+  if (!video || video.dataset.files === HOWTO_FILES) return;
+  video.innerHTML = `<source src="${HOWTO_FILES}.webm?v=1" type="video/webm"><source src="${HOWTO_FILES}.mp4?v=1" type="video/mp4">`;
+  video.dataset.files = HOWTO_FILES;
+  video.load();
+}
+function howtoPlay(video) {
+  try { video.currentTime = 0; } catch (e) { /* not loaded yet: it starts at 0 anyway */ }
+  const p = video.play();
+  if (p && p.catch) p.catch(() => {});   // a browser that will not start it by itself: the ▶ on the video does
+}
+// The guest note share.js puts on How It Works described the old written directions and read itself aloud over them;
+// the guest video says what a guest needs, so the note comes off this page (taken off, it never reads itself).
+document.querySelectorAll('#directions-screen .share-note').forEach(n => n.remove());
 const READ_SECS     = 12;
 const NEXT_SECS     = 6;
 const CARD_START_WAIT = 4000;   // a lesson card's voice not started by then: this device has no voice
@@ -743,6 +766,11 @@ function posLine(w) {
   return `<div class="lc-pos-row lc-line" data-say="${escapeHtml(say)}">${escapeHtml(name)} is ${a} <span class="lc-pos lc-pos-${escapeHtml(pos)}">${escapeHtml(pos)}</span>${escapeHtml(meaning)}.</div>`;
 }
 
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('howto-modal');
+  if (e.key === 'Escape' && m && !m.classList.contains('hidden')) app.howtoClose();
+});
+
 const app = {
 
   /* ── state ── */
@@ -769,6 +797,8 @@ const app = {
     ['start-screen','readaloud-screen','directions-screen','quiz-screen','end-screen','scoreboard-screen','teacher-screen','key-screen','slide-screen']
       .forEach(s => document.getElementById(s).classList.add('hidden'));
     document.getElementById(id).classList.remove('hidden');
+    // a video on a screen that is going away stops (How It Works)
+    document.querySelectorAll('video').forEach(v => { if (!document.getElementById(id).contains(v)) v.pause(); });
     syncFormLabel(id);
     // Leaving the quiz screen always drops the two-sided Comprehension layout
     if (id !== 'quiz-screen') this._applyCompLayout(false);
@@ -816,15 +846,31 @@ const app = {
       if (remaining <= 0) {
         clearInterval(iv);
         btn.disabled = false; btn.style.opacity = '1';
-        btn.style.cursor = 'pointer'; btn.textContent = "✅ Got It — Show Me the Directions!";
+        btn.style.cursor = 'pointer'; btn.textContent = howtoSeen() && !reviewMode ? "✅ Got It — Let's Go!" : "✅ Got It — Show Me How It Works!";
       }
     }, 1000);
   },
 
   /* ── DIRECTIONS ── */
   showDirections() {
+    // How It Works was watched to the end on this device: straight to sign-in (▶ Watch How It Works is on the menu)
+    if (!reviewMode && howtoSeen()) { this.showLogin(); return; }
     this.show('directions-screen');
     this.startInstructionsTimer();
+  },
+
+  /* ▶ Watch How It Works, again: the same video in a pop-up over the menu; ✕ (or Esc) closes it */
+  howtoOpen() {
+    stopActiveSpeech();
+    const v = document.getElementById('howto-replay');
+    howtoSources(v);
+    document.getElementById('howto-modal').classList.remove('hidden');
+    howtoPlay(v);
+  },
+  howtoClose() {
+    const v = document.getElementById('howto-replay');
+    if (v) v.pause();
+    document.getElementById('howto-modal').classList.add('hidden');
   },
 
   showLogin() {
@@ -1400,39 +1446,32 @@ const app = {
     if (el) el.textContent = `${m}:${s}`;
   },
 
-  /* ── INSTRUCTIONS LOCK (15s) ── */
+  /* ── HOW IT WORKS LOCK: "I'm Ready" opens when the video ends (was a 15 s wait over written directions) ── */
   startInstructionsTimer() {
     if (this.instructInterval) { clearInterval(this.instructInterval); this.instructInterval = null; }
     const btn   = document.getElementById('ready-btn');
-    const fill  = document.getElementById('instruct-fill');
-    const count = document.getElementById('instruct-count');
-    if (!btn) return;
-    if (reviewMode) { btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; btn.textContent = "✅ I'm Ready — Let's Begin!"; return; }
-    btn.disabled = true;
-    btn.style.opacity = '0.45';
-    btn.style.cursor  = 'not-allowed';
-    if (count) count.textContent = INSTRUCT_SECS;
-    if (fill) {
-      fill.style.transition = 'none';
-      fill.style.width = '100%';
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        fill.style.transition = `width ${INSTRUCT_SECS}s linear`;
-        fill.style.width = '0%';
-      }));
-    }
-    let remaining = INSTRUCT_SECS;
-    this.instructInterval = setInterval(() => {
-      remaining--;
-      if (count) count.textContent = remaining;
-      if (remaining <= 0) {
-        clearInterval(this.instructInterval);
-        this.instructInterval = null;
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        btn.style.cursor  = 'pointer';
-        btn.textContent   = "✅ I'm Ready — Let's Begin!";
-      }
-    }, 1000);
+    const video = document.getElementById('howto-video');
+    const wait  = document.getElementById('howto-wait');
+    if (!btn || !video) return;
+    howtoSources(video);
+    const open = () => {
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+      btn.textContent = "✅ I'm Ready — Let's Begin!";
+      if (wait) wait.classList.add('hidden');
+    };
+    if (reviewMode) { open(); return; }
+    btn.disabled = true; btn.style.opacity = '0.45'; btn.style.cursor = 'not-allowed';
+    btn.textContent = '⏳ Watch the video first…';
+    if (wait) wait.classList.remove('hidden');
+    // no skipping ahead the first time: a jump past what has played goes back to it
+    let furthest = 0;
+    video.ontimeupdate = () => { if (!video.seeking && video.currentTime > furthest) furthest = video.currentTime; };
+    video.onseeking = () => { if (!howtoSeen() && video.currentTime > furthest + 1) video.currentTime = furthest; };
+    video.onended = () => {
+      try { localStorage.setItem(HOWTO_SEEN_KEY, '1'); } catch (e) { /* private mode: it just plays again next time */ }
+      open();
+    };
+    howtoPlay(video);
   },
 
   /* ── READING LOCK (12s) ── */
@@ -2525,4 +2564,20 @@ if (window.SpotSync) SpotSync.init({
 });
 
 /* the teacher/admin guest link (share.js, Marcos 11/13): its 🧑‍🏫 Teacher / admin guest button opens the Teacher screen, no PIN */
+/* A GUEST'S WORDS (Marcos 12/11, "let's fix wording as we change the directions for each site"): a guest never signs in, so the
+   cover does not say "Choose your name", and the end screen has no "You stay signed in" and no 🚪 Sign Out (for a guest it only
+   went back to the cover). A signed-in student's screens are unchanged. */
+(function guestWords() {
+  if (!SHARE_MODE) return;
+  const blurb = document.getElementById('vp-blurb');
+  if (blurb) blurb.textContent = 'Hear each new word, say it, and show what it means. Pick an activity and get started!';
+  const end = document.getElementById('end-screen');
+  if (!end) return;
+  end.querySelectorAll('.signout-btn').forEach(b => {
+    const wrap = b.parentElement;
+    (wrap && wrap !== end && wrap.children.length === 1 ? wrap : b).classList.add('hidden');
+  });
+  end.querySelectorAll('button[onclick^="app.backToMenu"] .form-btn-sub').forEach(el => { el.textContent = 'Pick another activity.'; });
+})();
+
 if (window.SHARE_TEACHER) window.SHARE_OPEN_TEACHER = () => app.openTeacher();
