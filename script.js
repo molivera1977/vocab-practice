@@ -1462,15 +1462,28 @@ const app = {
     if (reviewMode) { open(); return; }
     btn.disabled = true; btn.style.opacity = '0.45'; btn.style.cursor = 'not-allowed';
     btn.textContent = '⏳ Watch the video first…';
-    if (wait) wait.classList.remove('hidden');
+    if (wait) { wait.textContent = '▶ Watch the video to the end. Then the button opens.'; wait.classList.remove('hidden'); }
     // no skipping ahead the first time: a jump past what has played goes back to it
     let furthest = 0;
     video.ontimeupdate = () => { if (!video.seeking && video.currentTime > furthest) furthest = video.currentTime; };
     video.onseeking = () => { if (!howtoSeen() && video.currentTime > furthest + 1) video.currentTime = furthest; };
     video.onended = () => {
+      if (this.instructInterval) { clearInterval(this.instructInterval); this.instructInterval = null; }
       try { localStorage.setItem(HOWTO_SEEN_KEY, '1'); } catch (e) { /* private mode: it just plays again next time */ }
       open();
     };
+    // A video that cannot load never ends, so it must not hold a student here (Marcos 12/21: "Yes, fix all 15"): nothing the
+    // browser can play for 3 s, or nothing arriving for 20 s, and the button opens anyway. It does not count as watched, so
+    // the video gets another chance next time. A paused video still waits.
+    let dead = 0, stuck = 0;
+    this.instructInterval = setInterval(() => {
+      dead  = video.error || video.networkState === 3 ? dead + 1 : 0;
+      stuck = !video.paused && video.readyState < 3 ? stuck + 1 : 0;
+      if (dead < 3 && stuck < 20) return;
+      clearInterval(this.instructInterval); this.instructInterval = null;
+      open();
+      if (wait) { wait.textContent = 'The video is not working right now. You can start without it.'; wait.classList.remove('hidden'); }
+    }, 1000);
     howtoPlay(video);
   },
 
